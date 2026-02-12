@@ -1,84 +1,87 @@
 import homelogo from "@/assets/logo-no-text.png";
 import { motion } from "framer-motion";
-import useMediaQuery from "@/hooks/useMediaQuery";
 import { useState } from "react";
 import searchicon from "@/assets/searchicon.png";
 import { useNavigate } from "react-router-dom";
+
 const FirstDiv = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const navigate = useNavigate();
 
   const handleSearch = () => {
-    navigate(`/DiscoverEvents?query=${searchQuery}`);
+    navigate(`/DiscoverEvents?query=${encodeURIComponent(searchQuery)}`);
   };
-  
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Enter") {
-      handleSearch();
-    }
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") handleSearch();
   };
-  const isAboveMediumScreens = useMediaQuery("(min-width: 1200px)");
+
   return (
-    <div className="w-full">
-      <div className="mx-auto max-w-[2000px]">
-        <div
-          className={` mx-auto max-w-[80%] xs:my-[100px] small:my-[150px]  ${
-            isAboveMediumScreens ? "flex-row" : "flex-col"
-          } flex medium:items-center medium:justify-between `}
-        >
+    <section className="w-full">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-8 lg:px-12">
+        <div className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
+          {/* Text */}
           <motion.div
-            className="text-center"
+            className="text-center lg:text-left"
             initial="hidden"
             whileInView="visible"
-            viewport={{ amount: 0.5 }}
-            transition={{ duration: 0.5 }}
+            viewport={{ amount: 0.5, once: false }}
+            transition={{ duration: 0.55 }}
             variants={{
-              hidden: { opacity: 0, y: -50 },
+              hidden: { opacity: 0, y: -28 },
               visible: { opacity: 1, y: 0 },
             }}
           >
-            <div className="text-[48px] leading-[1em] small:text-[96px]">
-              <h1 className="font-bold text-gold ">EVENT</h1>
-              <h1 className="font-bold text-maroon">TRACKER</h1>
-              <p className="text-[25px] leading-none text-gray small:whitespace-nowrap">
-                A portal to learn more about events in the university
-              </p>
-            </div>
+            <h1 className="text-4xl font-extrabold leading-none text-gold sm:text-6xl">
+              EVENT
+            </h1>
+            <h2 className="mt-1 text-4xl font-extrabold leading-none text-maroon sm:text-6xl">
+              TRACKER
+            </h2>
+
+            <p className="mt-3 text-base leading-snug text-gray sm:text-lg lg:max-w-xl">
+              A portal to learn more about events in the university
+            </p>
           </motion.div>
-          <div>
+
+          {/* Image + Search */}
+          <div className="flex flex-col items-center lg:items-end">
             <img
               alt="home-logo"
               src={homelogo}
-              className="small:min-w-[400px]"
+              className="w-full max-w-[420px] object-contain"
+              loading="eager"
             />
-            <div className="mx-auto w-10/12	rounded-full  shadow">
+
+            <div className="mt-6 w-full max-w-[520px] rounded-full shadow">
               <div className="relative flex items-center">
                 <input
                   id="search-bar"
                   type="text"
                   placeholder="Search for Event"
-                  className="h-[50px] w-full rounded-full border border-gray indent-5 outline-none"
+                  className="h-12 w-full rounded-full border border-gray/40 bg-white indent-5 outline-none focus:border-gray/70"
                   value={searchQuery}
                   onChange={handleInputChange}
                   onKeyDown={handleKeyDown}
                 />
-                <img
-                  src={searchicon}
-                  alt="Search Icon"
-                  className="absolute right-7 inline cursor-pointer"
+                <button
+                  type="button"
+                  aria-label="Search"
                   onClick={handleSearch}
-                />
+                  className="absolute right-3 inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-black/5"
+                >
+                  <img src={searchicon} alt="" className="h-5 w-5" />
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

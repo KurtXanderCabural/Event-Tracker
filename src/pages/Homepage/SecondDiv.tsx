@@ -1,10 +1,6 @@
 import HomePageCards from "@/cards/HomePageCards";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import ArtImage1 from "@/assets/ArtImage1.jpg";
-import ArtImage2 from "@/assets/ArtImage2.jpg";
-import ArtImage3 from "@/assets/ArtImage3.jpg";
-import useMediaQuery from "@/hooks/useMediaQuery";
 import { API_ENDPOINTS } from "@/Api";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -18,7 +14,10 @@ interface EventDetails {
   location: string;
   eventPicture: Uint8Array;
 }
+
 const SecondDiv = () => {
+  const [events, setEvents] = useState<EventDetails[] | null>(null);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -30,7 +29,7 @@ const SecondDiv = () => {
     };
     fetchData();
   }, []);
-  const [events, setEvents] = useState<EventDetails[] | null>(null);
+
   const sortedEvents = useMemo(
     () =>
       [...(events || [])]
@@ -41,7 +40,6 @@ const SecondDiv = () => {
           const today = new Date();
           const startDateA = a.eventStarts ? new Date(a.eventStarts) : today;
           const startDateB = b.eventStarts ? new Date(b.eventStarts) : today;
-
           return (
             Math.abs(today.getTime() - startDateA.getTime()) -
             Math.abs(today.getTime() - startDateB.getTime())
@@ -51,68 +49,75 @@ const SecondDiv = () => {
     [events]
   );
 
-  const container = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.2 },
-    },
-  };
-  
   return (
-    <div className="mb-10 w-full">
-      <div className="mx-auto max-w-[2000px] small:px-[100px]">
-        <div>
+    <section className="w-full">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-8 lg:px-12">
+        <div className="py-12 lg:py-16">
+          {/* Header */}
           <motion.div
-            className="relative"
+            className="text-center lg:text-left"
             initial="hidden"
             whileInView="visible"
-            viewport={{ amount: 0.5 }}
-            transition={{ duration: 1 }}
+            viewport={{ amount: 0.4, once: false }}
+            transition={{ duration: 0.6 }}
             variants={{
-              hidden: { opacity: 0, y: -50 },
+              hidden: { opacity: 0, y: -20 },
               visible: { opacity: 1, y: 0 },
             }}
           >
-            <p className="small:text-[25px]">Articles</p>
-            <h1 className="font-bold small:text-[60px] ">
+            <p className="text-sm text-gray sm:text-base">Articles</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-black sm:text-5xl">
               Discover the Latest Events
-            </h1>
-            <p className="small:text-[25px]">
+            </h2>
+            <p className="mt-2 text-base text-gray sm:text-lg">
               Stay updated with our informative blog posts.
             </p>
           </motion.div>
-          <div className="flex flex-col md:gap-10">
+
+          {/* Cards */}
+          <div className="mt-8">
             <motion.div
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
               initial="hidden"
               whileInView="visible"
-              viewport={{ amount: 0.1 }}
-              variants={container}
-              className="mt-5 flex flex-col items-center justify-between gap-8 large:flex-row"
+              viewport={{ amount: 0.15, once: false }}
+              transition={{ staggerChildren: 0.12 }}
+              variants={{ hidden: {}, visible: {} }}
             >
               {sortedEvents?.map((event) => (
-                <HomePageCards
+                <motion.div
                   key={event.id}
-                  thumbnail={event?.eventPicture}
-                  title={event?.eventName}
-                  eventStartDate={event?.eventStarts}
-                  eventEndDate={event?.eventEnds}
-                  location={event?.location}
-                  buttonText="Join Event"
-                  onClick={() => {}}
-                />
+                  variants={{
+                    hidden: { opacity: 0, y: 18 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  transition={{ duration: 0.45 }}
+                  className="h-full"
+                >
+                  <HomePageCards
+                    thumbnail={event?.eventPicture}
+                    title={event?.eventName}
+                    eventStartDate={event?.eventStarts}
+                    eventEndDate={event?.eventEnds}
+                    location={event?.location}
+                    buttonText="Join Event"
+                    onClick={() => {}}
+                  />
+                </motion.div>
               ))}
             </motion.div>
-            <div className="flex justify-center xs:mb-8 xs:mt-8">
-            <Link to="/DiscoverEvents">
-          <button className="h-[62px] w-[190px] rounded-[10px] bg-gold px-8 text-[20px] font-medium hover:bg-light-green">
-            LOAD MORE
-          </button>
-        </Link>
+
+            <div className="mt-10 flex justify-center">
+              <Link to="/DiscoverEvents">
+                <button className="h-[56px] w-[190px] rounded-[10px] bg-gold px-8 text-[18px] font-semibold tracking-wide hover:bg-light-green">
+                  LOAD MORE
+                </button>
+              </Link>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

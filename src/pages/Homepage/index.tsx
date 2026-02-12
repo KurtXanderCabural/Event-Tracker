@@ -6,15 +6,17 @@ import Footer from "@/includes/footer";
 
 const Homepage = () => {
   return (
-    <>
-      <div className="gap-7 relative flex flex-col items-center">
-        <Header />
-        <FirstDiv/>
+    <div className="min-h-screen w-full">
+      <Header />
+
+      <main className="w-full">
+        <FirstDiv />
         <SecondDiv />
         <ThirdDiv />
-        <Footer />
-      </div>
-    </>
+      </main>
+
+      <Footer />
+    </div>
   );
 };
 
